@@ -51,7 +51,7 @@ async function checkApiHealth() {
       return await response.json();
     }
     return { healthy: false, message: 'API响应异常' };
-  } catch (error) {
+  } catch (error: any) {
     return { healthy: false, message: 'API连接失败', error: error.message };
   }
 }
@@ -70,7 +70,8 @@ async function checkUserSession() {
       return await response.json();
     }
     return null;
-  } catch {
+  } catch (error) {
+    console.error('用户会话检查失败:', error);
     return null;
   }
 }
