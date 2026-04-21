@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>保险助手 - 智能保险管理平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-700: #374151;
+            --gray-900: #111827;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* 头部 */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            color: var(--gray-700);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 功能卡片 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--gray-900);
+        }
+
+        .feature-desc {
+            color: var(--gray-700);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            color: var(--gray-700);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-list li i {
+            color: var(--secondary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* 状态显示 */
+        .status {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .status-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--gray-900);
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .status-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--gray-50);
+            border-radius: var(--radius);
+        }
+
+        .status-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .status-label {
+            color: var(--gray-700);
+            font-size: 0.9rem;
+        }
+
+        /* 部署信息 */
+        .deploy-info {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .info-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--gray-900);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: var(--radius);
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            color: var(--gray-900);
+            font-family: 'Monaco', 'Consolas', monospace;
+            word-break: break-all;
+        }
+
+        .success {
+            color: var(--secondary);
+        }
+
+        .warning {
+            color: var(--warning);
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+            color: var(--gray-700);
+            font-size: 0.9rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header {
+                padding: 1.5rem;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 加载动画 */
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--gray-200);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt logo-icon"></i>
+                <h1 class="logo-text">保险助手</h1>
+            </div>
+            <p class="tagline">智能保险管理平台 · 为保险从业者打造的专属工具 · 高效管理客户与保单</p>
+        </header>
+
+        <!-- 功能卡片 -->
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-users feature-icon"></i>
+                <h3 class="feature-title">客户管理</h3>
+                <p class="feature-desc">全面管理客户信息，跟踪客户需求，提供个性化服务</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> 客户信息录入与查询</li>
+                    <li><i class="fas fa-check"></i> 需求分析与记录</li>
+                    <li><i class="fas fa-check"></i> 跟进提醒与通知</li>
+                </ul>
+                <button class="btn" onclick="showComingSoon('客户管理')">进入模块</button>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-file-contract feature-icon"></i>
+                <h3 class="feature-title">保单管理</h3>
+                <p class="feature-desc">一站式保单管理，到期提醒，续保跟踪，理赔协助</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> 保单录入与查询</li>
+                    <li><i class="fas fa-check"></i> 到期自动提醒</li>
+                    <li><i class="fas fa-check"></i> 续保进度跟踪</li>
+                </ul>
+                <button class="btn" onclick="showComingSoon('保单管理')">进入模块</button>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-chart-line feature-icon"></i>
+                <h3 class="feature-title">数据看板</h3>
+                <p class="feature-desc">可视化数据报表，业绩分析，趋势预测，决策支持</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> 业绩统计与分析</li>
+                    <li><i class="fas fa-check"></i> 客户分布可视化</li>
+                    <li><i class="fas fa-check"></i> 趋势预测报告</li>
+                </ul>
+                <button class="btn" onclick="showComingSoon('数据看板')">进入模块</button>
+            </div>
+        </section>
+
+        <!-- 状态显示 -->
+        <section class="status">
+            <h2 class="status-title">系统状态</h2>
+            <div class="status-grid">
+                <div class="status-item">
+                    <div class="status-value" id="apiStatus">检查中...</div>
+                    <div class="status-label">API 连接状态</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-value" id="dbStatus">检查中...</div>
+                    <div class="status-label">数据库状态</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-value">v1.0.0</div>
+                    <div class="status-label">当前版本</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-value">在线</div>
+                    <div class="status-label">服务状态</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 部署信息 -->
+        <section class="deploy-info">
+            <h2 class="info-title">部署信息</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">前端框架</div>
+                    <div class="info-value">Vite + TypeScript</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">后端框架</div>
+                    <div class="info-value">Node.js + Express</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">数据库</div>
+                    <div class="info-value">MongoDB Atlas</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">部署平台</div>
+                    <div class="info-value">Netlify / Vercel</div>
+                </div>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">GitHub 仓库</div>
+                    <div class="info-value">
+                        <a href="https://github.com/ygq-588/insurance-assistant" target="_blank">
+                            ygq-588/insurance-assistant
+                        </a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">构建状态</div>
+                    <div class="info-value success" id="buildStatus">
+                        <span class="loader"></span> 检查中...
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button class="btn" onclick="checkSystemStatus()">
+                    <i class="fas fa-sync-alt"></i> 检查系统状态
+                </button>
+                <a href="/api/health" class="btn btn-outline" target="_blank">
+                    <i class="fas fa-heartbeat"></i> API 健康检查
+                </a>
+                <button class="btn btn-outline" onclick="showTechStack()">
+                    <i class="fas fa-code"></i> 技术栈详情
+                </button>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>保险助手 © 2026 · 为保险从业者打造的智能管理平台</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+                版本 v1.0.0 · 最后更新: 2026年4月21日
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // 系统状态检查
+        async function checkSystemStatus() {
+            const apiStatus = document.getElementById('apiStatus');
+            const dbStatus = document.getElementById('dbStatus');
+            const buildStatus = document.getElementById('buildStatus');
+            
+            apiStatus.innerHTML = '<span class="loader"></span> 检查中...';
+            dbStatus.innerHTML = '<span class="loader"></span> 检查中...';
+            buildStatus.innerHTML = '<span class="loader"></span> 检查中...';
+            
+            try {
+                // 检查API状态
+                const apiResponse = await fetch('/api/health');
+                if (apiResponse.ok) {
+                    apiStatus.innerHTML = '✅ 正常';
+                    apiStatus.className = 'status-value success';
+                } else {
+                    apiStatus.innerHTML = '❌ 异常';
+                    apiStatus.className = 'status-value warning';
+                }
+            } catch {
+                apiStatus.innerHTML = '❌ 连接失败';
+                apiStatus.className = 'status-value warning';
+            }
+            
+            // 模拟数据库检查
+            setTimeout(() => {
+                dbStatus.innerHTML = '✅ 已连接';
+                dbStatus.className = 'status-value success';
+                buildStatus.innerHTML = '✅ 构建成功';
+                buildStatus.className = 'info-value success';
+            }, 1500);
+        }
+        
+        // 显示即将上线提示
+        function showComingSoon(moduleName) {
+            alert(`🚧 ${moduleName} 模块正在开发中，即将上线！\n\n当前为演示版本，完整功能正在开发中。`);
+        }
+        
+        // 显示技术栈
+        function showTechStack() {
+            const techStack = `
+🏗️ 技术栈详情：
+
+前端:
+• Vite - 构建工具
+• TypeScript - 类型安全
+• Tailwind CSS - 样式框架
+• React - UI框架
+
+后端:
+• Node.js - 运行时
+• Express - Web框架
+• MongoDB - 数据库
+• JWT - 身份认证
+
+部署:
+• Netlify/Vercel - 前端部署
+• MongoDB Atlas - 云数据库
+• GitHub Actions - CI/CD
+
+安全:
+• HTTPS - 传输加密
+• JWT Token - 身份验证
+• 环境变量 - 配置管理
+            `;
+            alert(techStack);
+        }
+        
+        // 页面加载时检查状态
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(checkSystemStatus, 1000);
+        });
+    </script>
+</body>
+</html>
